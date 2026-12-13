@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitUp Privacy Policy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav>
+<a href="index.html">FitUp</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="delete-account.html">Delete your account</a>
+</nav>
+
+<h1>FitUp Privacy Policy</h1>
+<p class="meta">Effective 2026-12-01.</p>
+
+<h2>Core principle</h2>
+<p>Camera frames and microphone audio are processed entirely on your phone. Cloud
+backup is always on. After a one-time notice, FitUp creates an anonymous account
+and backs up workout history, coaching/accessibility preferences, safety and
+personalization answers, plan configuration, and reminder choices. An anonymous
+account backup is restorable on this phone only; restoring it on another device
+requires adding an email so the account can be secured. Reinstalling creates a new
+anonymous account unless the account was secured. There is no off switch, and
+nothing uploads before the notice has been shown.</p>
+
+<h2>What we collect</h2>
+
+<p><strong>Cloud backup, after the one-time notice:</strong></p>
+<ul>
+<li>Anonymous account identifier, or email if the user secures the account.</li>
+<li>Workout history: movement, start/end time, reps, form metrics, completion state.</li>
+<li>Coaching/accessibility preferences, safety/personalization answers, plan and
+reminder configuration.</li>
+<li>Learned coach model, only while &ldquo;Let FitUp learn&rdquo; is on: body-proportion ratios
+(never height, weight, body-fat or lean-mass estimates), per-movement attempts,
+skips and effort ratings, joint fault scores, session/tempo counters, and the
+inferred training goal.</li>
+<li>Device installation identifier for registration. A revoked device cannot submit
+writes; revocation does not currently block account-scoped reads.</li>
+</ul>
+
+<p>Existing local history is queued once when backup first runs. A finished workout
+queues a sync; other changes are picked up periodically. There is no off switch.
+Deleting the cloud account removes the uploaded copy; because backup stays armed,
+a later session can create a new anonymous account. FitCoach does not require a
+name or email address; an email is optional and only used to secure the backup for
+restore on another phone.</p>
+
+<p>Camera images, raw landmarks, microphone audio, raw learning events, diagnostics,
+and crash logs are never synced. The derived learned coach model above syncs only
+while learning consent is granted.</p>
+
+<p>hCaptcha protects anonymous account creation. It may process device/browser signals
+to return a one-time token; the token is sent to Supabase Auth and the secret stays
+server-side.</p>
+
+<p><strong>Camera and pose:</strong> frames are processed in memory to produce the live skeleton
+and coaching cues. Images, raw landmarks, and video are not uploaded or stored in
+the cloud.</p>
+
+<p><strong>Microphone:</strong> hands-free commands are on by default, but Android permission is
+requested once at the first eligible session and remains under OS/user control.
+Recognition uses the on-device recognizer on supported devices. Audio is not
+stored, uploaded, or sent to a server. Users can disable voice commands in Settings.</p>
+
+<p><strong>Health Connect:</strong> FitUp writes to Health Connect only with opt-in permission,
+and only as exercise records (<code>WRITE_EXERCISE</code>) for completed sessions: the
+movement title, its start/end time span, and a reps-or-hold note. It writes no
+heart rate, calories or location, and never writes camera frames or voice &mdash;
+camera and voice processing stays on this phone. FitUp reads nothing back from
+Health Connect. Records already written are managed separately in the Health
+Connect app; denying or revoking the permission stops further writes without
+affecting the rest of the app.</p>
+
+<p><strong>Diagnostics:</strong> off by default. Diagnostic and crash logs stay on-device and may be
+shared manually from Settings.</p>
+
+<p><strong>Anonymous usage statistics (Aptabase, EU):</strong> on by default when an app key is
+configured in the build, with an opt-out in Settings &rarr; Privacy &amp; data
+(&ldquo;Anonymous usage statistics&rdquo;); turning it off stops all further tracking
+immediately. FitUp sends only these anonymous events via Aptabase (EU region,
+processor): <code>app_started</code>, <code>onboarding_completed</code>, <code>session_started</code>
+(planned movement count), <code>session_completed</code> (completed count),
+<code>review_prompt_shown</code>, <code>review_prompt_answered</code> (choice only),
+<code>paywall_viewed</code>, and <code>purchase_completed</code> (product id only). Aptabase receives
+app/OS version, device model, locale, a country derived server-side from the IP
+address (the IP itself is not stored), and a rotating anonymous session id.
+Never collected: device or advertising identifiers, names, emails, user ids,
+camera or microphone content, health data, fault details, body metrics, or
+timestamps beyond the event time itself. With no app key configured in the
+build, analytics is fully disabled and the SDK is never initialized.</p>
+
+<h2>How cloud sync works</h2>
+<p>FitCoach uses Supabase for anonymous authentication, HTTPS transport, managed
+PostgreSQL storage, and row-level authorization. Tokens are stored using Android
+Keystore-backed encryption. Synced data is not end-to-end encrypted because the
+service must read it to provide restore and multi-device continuity after the
+account is secured with an email.</p>
+
+<h2>Account controls, retention, and deletion</h2>
+<p>Settings shows sync status, pending changes, conflicts, and manual retry. Users can
+secure an anonymous account with an email code and sign in on another device to
+restore it. There is no sign-out, because backup is always on: changing accounts
+requires an explicit local reset, which keeps local history only when the signed-in
+account is rebound.</p>
+
+<p><strong>Delete cloud account</strong> deletes the Auth account and its synced rows, erases local
+app data, and returns to onboarding; a later sync can then start a new anonymous
+backup. <strong>Delete data on this phone</strong> erases local data only and leaves the cloud
+copy in place: the next sync restores sessions and synced preferences/plan here.
+Badges, calibration, share statistics, the learned profile and crash logs are not
+restored. Use <strong>Delete cloud account</strong> to remove uploaded data. Change-feed retry metadata older
+than 30 days is removed automatically; after that window the app rebuilds from a
+full account snapshot. Health Connect records are managed separately in Health
+Connect.</p>
+
+<p>See also: <a href="delete-account.html">Delete your account</a>.</p>
+
+<h2>Children</h2>
+<p>FitCoach is not directed at children under 13 and does not knowingly collect their
+personal information.</p>
+
+<h2>Changes and contact</h2>
+<p>Privacy claims never silently loosen. Questions go to the maintainer through the
+<a href="https://github.com/vikramfitup/fitup">FitCoach repository</a>.</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your FitUp account</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav>
+<a href="index.html">FitUp</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="delete-account.html">Delete your account</a>
+</nav>
+
+<h1>Delete your FitUp account</h1>
+
+<p>Deleting your account from inside the FitUp app is the primary way to delete
+your account and its cloud backup. There is no form to submit on this page:
+open the app on the phone that holds the account and follow the steps below.</p>
+
+<h2>Delete your cloud account (removes the uploaded copy too)</h2>
+<ol>
+<li>Open FitUp and go to <strong>Settings</strong>.</li>
+<li>In the <strong>Privacy &amp; data</strong> section, under <strong>Cloud sync</strong>, tap
+<strong>Delete cloud account</strong>.</li>
+<li>Read the confirmation dialog, &ldquo;Delete your cloud account?&rdquo;, and tap
+<strong>Delete account</strong> to confirm.</li>
+</ol>
+<p>As the in-app dialog states, this permanently deletes your synced data from the
+server and erases data on this phone. Your backup stays on, so your next sync can
+start a new anonymous backup. The app returns to onboarding after deletion.</p>
+
+<h2>Delete data on this phone only (keeps the cloud copy)</h2>
+<ol>
+<li>Open FitUp and go to <strong>Settings</strong>.</li>
+<li>In the <strong>Privacy &amp; data</strong> section, tap <strong>Delete data on this phone</strong>.</li>
+<li>Read the confirmation dialog, &ldquo;Delete data on this phone?&rdquo;, and tap
+<strong>Delete here</strong> to confirm.</li>
+</ol>
+<p>This erases your sessions, history, badges, calibration, learned body profile,
+share statistics, crash logs and preferences from this phone. Your cloud backup
+stays, so the next sync restores your sessions and synced preferences and plan
+here; badges, calibration, share statistics, the learned profile and crash logs
+do not come back. To delete the backup too, use <strong>Delete cloud account</strong>.</p>
+
+<h2>Switching accounts instead of deleting</h2>
+<p>There is no sign-out, because backup is always on. To use a different account,
+tap <strong>Use another account</strong> in <strong>Settings &rarr; Privacy &amp; data</strong> and sign in.
+If the signed-in account does not match this phone, the app asks
+&ldquo;Use this account on this phone?&rdquo;; confirming with <strong>Reset and use account</strong>
+removes local history and preferences from this phone, then connects them to the
+account you just signed into. Cloud data for the other account stays. Account
+switching does not delete the previous account &mdash; use
+<strong>Delete cloud account</strong> for that.</p>
+
+<h2>What is deleted, and what is kept</h2>
+<ul>
+<li><strong>Delete cloud account:</strong> deletes the account and its synced rows (workout
+history, coaching/accessibility preferences, safety and personalization answers,
+plan and reminder configuration, and the learned coach model while learning is
+on), and erases local app data on the phone. Because backup stays armed, a later
+session can create a new anonymous account.</li>
+<li><strong>Delete data on this phone:</strong> erases local data only and leaves the cloud copy
+in place, so deletion stops sync from this phone until the next sync restores
+sessions and synced preferences/plan here.</li>
+<li><strong>Kept separately:</strong> Health Connect records FitUp already wrote are managed in
+the Health Connect app, not by FitUp deletion. FitUp reads nothing back from
+Health Connect.</li>
+</ul>
+
+<h2>Timing</h2>
+<p>Deletion happens through the in-app action above: when you confirm
+<strong>Delete account</strong>, the dialog states that synced data is permanently deleted
+from the server and data on the phone is erased. No separate request or waiting
+period applies to the in-app path, and no other timeframe is stated for it.</p>
+
+<h2>If you cannot use the app</h2>
+<p>If you no longer have access to the phone holding the account, contact the
+maintainer through the <a href="https://github.com/vikramfitup/fitup">FitCoach
+repository</a>. Deleting the in-app <strong>Delete cloud account</strong> action remains the
+primary path, because it acts directly on the signed-in account.</p>
+
+<p>See also: <a href="privacy.html">FitUp Privacy Policy</a>.</p>
+
+</main>
+</body>
+</html>
