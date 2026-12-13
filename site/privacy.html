@@ -51,7 +51,7 @@ name or email address; an email is optional and only used to secure the backup f
 restore on another phone.</p>
 
 <p>Camera images, raw landmarks, microphone audio, raw learning events, diagnostics,
-and crash logs are never synced. The derived learned coach model above syncs only
+and local crash logs are never synced. The derived learned coach model above syncs only
 while learning consent is granted.</p>
 
 <p>hCaptcha protects anonymous account creation. It may process device/browser signals
@@ -78,6 +78,23 @@ affecting the rest of the app.</p>
 
 <p><strong>Diagnostics:</strong> off by default. Diagnostic and crash logs stay on-device and may be
 shared manually from Settings.</p>
+
+<p><strong>Crash reports (Sentry):</strong> when a Sentry DSN is configured in the build, FitUp sends
+anonymous crash reports to Sentry (processor determined by the DSN host): stack traces
+with app-private and external paths, email addresses, bearer/JWT tokens and API keys
+redacted and messages capped at 1024 characters, plus device model, OS version and
+app version. No names, emails, workout/camera/microphone content, or sync data is
+sent. Turning off &ldquo;Crash reports&rdquo; in Settings &rarr; Privacy &amp; data stops all further
+uploads immediately (events are dropped at send time). With no DSN configured in the
+build, crash reporting is fully disabled (no SDK init, no network) and only the local
+on-device crash logs above exist. Screenshots, view hierarchies, default PII, automatic
+breadcrumbs, automatic session tracking, and performance tracing are all disabled.</p>
+
+<p><strong>Subscriptions (Google Play):</strong> paid subscriptions are processed by Google Play
+Billing; FitUp never receives or stores your payment-card data. The app receives only
+the purchased product identifier and your entitlement state, which is stored for
+sync/restore. The anonymous usage statistics below include a <code>purchase_completed</code>
+event carrying the product id only.</p>
 
 <p><strong>Anonymous usage statistics (Aptabase, EU):</strong> on by default when an app key is
 configured in the build, with an opt-out in Settings &rarr; Privacy &amp; data
